@@ -12,7 +12,7 @@ permissions:
   contents: read
 
 jobs:
-  build:
+  build_and_push:
     runs-on: ubuntu-latest
 
     steps:
@@ -26,31 +26,11 @@ jobs:
           tenant-id: ${{ secrets.AZURE_TENANT_ID }}
           subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
 
-      # - name: Login to ACR
-      #   run: |
-      #     ACR_SERVER=$(az acr show \
-      #       --name labseetingupapplication \
-      #       --query loginServer \
-      #       --output tsv)
-
-      #     echo "ACR Server: $ACR_SERVER"
-
-      #     az acr login --name labseetingupapplication
-
       - name: Verify Azure Identity
         run: |
           az account show \
             --query "{subscription:id,tenant:tenantId,user:user.name}" \
             --output json
-
-      # - name: Build and push image using ACR Task
-      #   run: |
-      #     az acr build \
-      #       --registry labseetingupapplication \
-      #       --image customerportal:${{ github.sha }} \
-      #       --image customerportal:latest \
-      #       --file Dockerfile \
-      #       .
 
       - name: Login to Azure Container Registry
         run: |
