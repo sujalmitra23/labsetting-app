@@ -50,7 +50,7 @@ def home():
 
     <body>
         <div class="container">
-            <h1>SNABBIT WALI KAISI HEY</h1>
+            <h1>S K MITRA</h1>
 
             <p>
                 Welcome to our sample Python application running with FastAPI.
