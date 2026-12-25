@@ -26,11 +26,17 @@ jobs:
           tenant-id: ${{ secrets.AZURE_TENANT_ID }}
           subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
 
-      - name: Build and push image using ACR Task
+      # - name: Build and push image using ACR Task
+      #   run: |
+      #     az acr build \
+      #       --registry labseetingupapplication \
+      #       --image customerportal:${{ github.sha }} \
+      #       --image customerportal:latest \
+      #       --file Dockerfile \
+      #       .
+      - name: Build Docker Image
         run: |
-          az acr build \
-            --registry labseetingupapplication \
-            --image customerportal:${{ github.sha }} \
-            --image customerportal:latest \
-            --file Dockerfile \
+          docker build \
+            -t labseetingupapplication.azurecr.io/customerportal:${{ github.sha }} \
+            -t labseetingupapplication.azurecr.io/customerportal:latest \
             .
