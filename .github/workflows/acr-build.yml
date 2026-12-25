@@ -19,23 +19,23 @@ jobs:
       - name: Checkout source code
         uses: actions/checkout@v4
 
-      # - name: Login to Azure
-      #   uses: azure/login@v2
-      #   with:
-      #     client-id: ${{ secrets.AZURE_CLIENT_ID }}
-      #     tenant-id: ${{ secrets.AZURE_TENANT_ID }}
-      #     subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+      - name: Login to Azure
+        uses: azure/login@v2
+        with:
+          client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
 
-      - name: Login to ACR
-        run: |
-          ACR_SERVER=$(az acr show \
-            --name labseetingupapplication \
-            --query loginServer \
-            --output tsv)
+      # - name: Login to ACR
+      #   run: |
+      #     ACR_SERVER=$(az acr show \
+      #       --name labseetingupapplication \
+      #       --query loginServer \
+      #       --output tsv)
 
-          echo "ACR Server: $ACR_SERVER"
+      #     echo "ACR Server: $ACR_SERVER"
 
-          az acr login --name labseetingupapplication
+      #     az acr login --name labseetingupapplication
 
       - name: Verify Azure Identity
         run: |
