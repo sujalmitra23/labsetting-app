@@ -26,6 +26,12 @@ jobs:
           tenant-id: ${{ secrets.AZURE_TENANT_ID }}
           subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
 
+      - name: Verify Azure Identity
+        run: |
+          az account show \
+            --query "{subscription:id,tenant:tenantId,user:user.name}" \
+            --output json
+
       # - name: Build and push image using ACR Task
       #   run: |
       #     az acr build \
