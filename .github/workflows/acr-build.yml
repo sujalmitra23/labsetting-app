@@ -40,3 +40,11 @@ jobs:
             -t labseetingupapplication.azurecr.io/customerportal:${{ github.sha }} \
             -t labseetingupapplication.azurecr.io/customerportal:latest \
             .
+
+      - name: Push Docker Image
+        run: |
+          docker push \
+            labseetingupapplication.azurecr.io/customerportal:${{ github.sha }}
+
+          docker push \
+            labseetingupapplication.azurecr.io/customerportal:latest
