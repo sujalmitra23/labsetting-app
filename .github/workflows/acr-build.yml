@@ -30,6 +30,15 @@ jobs:
         run: |
           az acr login --name labseetingupapplication
 
+      # - name: Build and push image using ACR Task
+      #   run: |
+      #     az acr build \
+      #       --registry labseetingupapplication \
+      #       --image customerportal:${{ github.sha }} \
+      #       --image customerportal:latest \
+      #       --file Dockerfile \
+      #       .
+
       - name: Build Docker Image
         run: |
           docker build \
