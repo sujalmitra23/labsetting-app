@@ -13,6 +13,6 @@ COPY --chown=appuser:appgroup . .
 
 USER 10001:10001
 
-EXPOSE 8080
+EXPOSE 8000
 
 CMD ["python", "-m", "uvicorn", "app:app", "--host", "0.0.0.0", "--port", "8000"]
